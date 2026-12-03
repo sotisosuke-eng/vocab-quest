@@ -10,7 +10,7 @@ function showScope(){$('scope').hidden=false;$('training').hidden=true;$('homeEx
 function showTraining(){if(loading||!words.length)return;$('trainingUnit').textContent=$('scopeTitle').textContent+'（'+words.length+'語）';$('scope').hidden=true;$('homeExtras').hidden=true;$('training').hidden=false;$('training').scrollIntoView({block:'start'});}
 $('chooseTraining').onclick=showTraining;
 $('backScope').onclick=()=>{showScope();$('scope').scrollIntoView({block:'start'})};
-$('learnCategory').onchange=()=>{scopeUnits();loadScope()};$('learnUnit').onchange=async()=>{await loadScope();showTraining()};$('reloadScope').onclick=connect;
+$('learnCategory').onchange=()=>{scopeUnits();loadScope()};$('learnUnit').onchange=loadScope;$('reloadScope').onclick=connect;
 const apiRoot='https://bzynooywkedpktjmhmap.supabase.co';
 const publicKey='sb_publishable_k6gVnf1bUamDEzp39db_5w_33pHa7yy';
 let adminToken=null,adminUnits=[];
